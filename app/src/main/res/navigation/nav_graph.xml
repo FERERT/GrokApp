@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/chatFragment">
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.fernando.grokhelper.ui.chat.ChatFragment"
+        android:label="Chat"/>
+
+    <action
+        android:id="@+id/action_historyFragment_to_chatFragment"
+        app:destination="@id/chatFragment" />
+
+        <fragment
+            android:id="@+id/historyFragment"
+            android:name="com.fernando.grokhelper.ui.history.HistoryFragment"
+            android:label="History" />
+
+        <fragment
+            android:id="@+id/infoFragment"
+            android:name="com.fernando.grokhelper.ui.info.InfoFragment"
+            android:label="Info" />
+
+        <fragment
+            android:id="@+id/settingsFragment"
+            android:name="com.fernando.grokhelper.ui.settings.SettingsFragment"
+            android:label="Settings" />
+
+</navigation>

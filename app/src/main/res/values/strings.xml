@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Grok Helper</string>
+    <string name="xai_api_key" translatable="false">
+        xai-C4YErJiFlqhWn4Ur4qMjL4mNuR62vvO0gKAkvBzFFvLBt2QHMhTsFHAfEYocO82Az8Zb8ywwakgqXEBi</string>
+    <string name="ask_grok_anything_about_coding">Ask Grok anything about coding</string>
+    <string name="name">Name</string>
+    <string name="ask_grok">Ask Grok</string>
+    <string name="grok_will_answer_here">Grok will answer here</string>
+    <string name="grok_helper">Grok Helper</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_open">Open navigation drawer</string>
+    <string name="nav_close">Close navigation drawer</string>
+</resources>

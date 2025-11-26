@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.GrokHelper" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Primary brand colors -->
+        <item name="colorPrimary">#0D1117</item>
+        <item name="colorPrimaryVariant">#161B22</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">#0D1117</item>
+    </style>
+
+    <style name="Theme.GrokHelper" parent="Base.Theme.GrokHelper" />
+</resources>
