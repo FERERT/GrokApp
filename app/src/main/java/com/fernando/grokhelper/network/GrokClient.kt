@@ -1,7 +1,6 @@
 package com.fernando.grokhelper.network
 
-import com.fernando.grokhelper.GrokApp
-import com.fernando.grokhelper.R
+import com.fernando.grokhelper.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -13,6 +12,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
+
 object GrokClient {
     private val client = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)  // Increased: Time to establish connection
@@ -21,7 +21,7 @@ object GrokClient {
         .build()
 
     suspend fun ask(question: String): String = withContext(Dispatchers.IO) {
-        val apiKey = GrokApp.getContext().getString(R.string.xai_api_key)
+        val  apiKey: String = BuildConfig.GROK_API_KEY
 
         val jsonBody = JSONObject().apply {
             put("model", "grok-4-1-fast-reasoning")  // Updated to current model (from docs, Nov 2025)

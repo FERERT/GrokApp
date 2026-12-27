@@ -6,7 +6,8 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "chat_messages")
 data class ChatMessage (
     @PrimaryKey(autoGenerate = true)
-    val id: Long = System.currentTimeMillis(),   // simple unique id
+    val id: Long = 0,   // simple unique id
+    val conversationId: Long,
     val question: String,
     val answer: String,
     val timestamp: Long = System.currentTimeMillis()

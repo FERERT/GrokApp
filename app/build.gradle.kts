@@ -1,8 +1,20 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     id("kotlin-kapt")
 }
+
+val localProps = Properties()
+    val localPropsFile = rootProject.file("local.properties")
+    if (localPropsFile.exists()) {
+        localPropsFile.inputStream().use { input ->
+            localProps.load(input)
+        }
+    }
+
+val grokApiKey: String = localProps.getProperty("GROK_API_KEY") ?: ""
 
 android {
     namespace = "com.fernando.grokhelper"
@@ -16,7 +28,14 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField(
+            "String",
+            "GROK_API_KEY",
+            "\"$grokApiKey\""
+        )
     }
+
 
     buildTypes {
         release {
@@ -29,6 +48,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     configurations.all {
         resolutionStrategy {

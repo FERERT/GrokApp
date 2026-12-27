@@ -5,15 +5,18 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.fernando.grokhelper.GrokApp
 import com.fernando.grokhelper.model.ChatMessage
+import com.fernando.grokhelper.model.Conversation
 
 @Database(
-    entities = [ChatMessage::class],
-    version = 1,
+    entities = [ChatMessage::class,
+                Conversation::class],
+    version = 2,
     exportSchema = false
 )
 abstract class GrokDatabase : RoomDatabase() {
 
     abstract fun chatMessageDao(): ChatMessageDao
+    abstract fun conversationDao(): ConversationDao
 
     companion object {
         @Volatile
@@ -26,7 +29,9 @@ abstract class GrokDatabase : RoomDatabase() {
                     context,
                     GrokDatabase::class.java,
                     "grok_helper_db"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }

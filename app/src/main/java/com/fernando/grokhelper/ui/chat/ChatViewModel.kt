@@ -10,6 +10,8 @@ import kotlinx.coroutines.launch
 
 class ChatViewModel : ViewModel() {
 
+    val conversation: StateFlow<List<ChatMessage>> = GrokRepository.history
+
     private val repository = GrokRepository
 
     private val _response = MutableStateFlow("Ask something...")
