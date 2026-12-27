@@ -32,7 +32,9 @@ object GrokRepository {
 
         val newEntry = ChatMessage(
             question = question,
-            answer = answer
+            answer = answer,
+            timestamp = System.currentTimeMillis(),
+            conversationId = 0L  // single conversation for now
         )
 
         // 1) insert into DB

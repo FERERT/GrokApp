@@ -1,7 +1,5 @@
 <resources>
     <string name="app_name">Grok Helper</string>
-    <string name="xai_api_key" translatable="false">
-        xai-C4YErJiFlqhWn4Ur4qMjL4mNuR62vvO0gKAkvBzFFvLBt2QHMhTsFHAfEYocO82Az8Zb8ywwakgqXEBi</string>
     <string name="ask_grok_anything_about_coding">Ask Grok anything about coding</string>
     <string name="name">Name</string>
     <string name="ask_grok">Ask Grok</string>

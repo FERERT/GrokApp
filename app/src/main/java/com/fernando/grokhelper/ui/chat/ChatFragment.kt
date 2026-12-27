@@ -9,12 +9,15 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.fernando.grokhelper.databinding.FragmentChatBinding
+import com.fernando.grokhelper.model.ChatMessage
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class ChatFragment : Fragment() {
 
+    private lateinit var chatAdapter: ChatAdapter
     private val viewModel: ChatViewModel by viewModels()
 
     // view binding
@@ -33,20 +36,43 @@ class ChatFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        chatAdapter = ChatAdapter()
+        binding.recyclerChat.apply {
+            adapter = chatAdapter
+            layoutManager = LinearLayoutManager(requireContext())
+        }
+
         // 1. Button click -> ViewModel
         binding.buttonAsk.setOnClickListener {
             val question = binding.editQuestion.text.toString()
             if (question.isNotBlank()) {
                 viewModel.askGrok(question)
+                binding.editQuestion.text.clear()
             }
         }
 
         // 2. Observe answer text
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                // Collect answer
-                viewModel.response.collectLatest { answer ->
-                    binding.testAnswer.text = answer
+
+                // Collect full conversation list
+                viewModel.conversation.collectLatest { messages: List<ChatMessage> ->
+
+                    val bubbles: List<ChatBubble> = messages.flatMap { msg ->
+                        listOf(
+                            ChatBubble(text = msg.question, isUser = true, timestamp = msg.timestamp),
+                            ChatBubble(text = msg.answer, isUser = false, timestamp = msg.timestamp)
+                        )
+                    }
+
+                    chatAdapter.submitList(bubbles)
+
+                    // Auto-scroll to bottom on new messages
+                    if (bubbles.isNotEmpty()) {
+                        binding.recyclerChat.post {
+                            binding.recyclerChat.smoothScrollToPosition(bubbles.size - 1)
+                        }
+                    }
                 }
             }
         }
